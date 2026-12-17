@@ -1,0 +1,22 @@
+.hero {
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  padding-top: 4cqh;
+  text-align: center;
+}
+
+.name {
+  white-space: nowrap;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 200;
+  font-size: min(17.8cqw, 30cqh);
+  line-height: 1;
+}

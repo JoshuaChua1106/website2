@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const CHARS = " .:-=+*#%@";
 // CSS variable set by next/font in app/layout.tsx.
 const FONT_VAR = "--font-roboto-mono";
 const FONT = `var(${FONT_VAR}), monospace`;
+// The text is laid out at this size, then scaled to fit the box. A large size
+// avoids per-glyph pixel rounding that makes small text drift wider/narrower.
+const LAYOUT_PX = 100;
 
 type Props = {
   src: string;
@@ -19,9 +22,26 @@ type Props = {
 
 export default function Ascii({ src, cols = 120, stretch = 1, trim = true, className }: Props) {
   const [text, setText] = useState("");
-  // Width of one character as a fraction of the font size (e.g. ~0.6 for
-  // DejaVu Sans Mono, ~0.55 for Consolas). Measured, because it varies by font.
-  const [charWidth, setCharWidth] = useState(0.6);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const preRef = useRef<HTMLPreElement>(null);
+
+  // Scale the rendered text so its real width matches the box exactly, and
+  // give the box the scaled height (transforms don't affect layout).
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const pre = preRef.current;
+    if (!box || !pre || !text) return;
+
+    const fit = () => {
+      const scale = box.clientWidth / pre.offsetWidth;
+      pre.style.transform = `scale(${scale})`;
+      box.style.height = `${pre.offsetHeight * scale}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [text]);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,6 +59,8 @@ export default function Ascii({ src, cols = 120, stretch = 1, trim = true, class
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (!ctx) return;
 
+      // Character width as a fraction of font size; sets the row count so the
+      // art keeps the image's proportions.
       ctx.font = `100px ${family}`;
       const cw = ctx.measureText("M").width / 100 || 0.6;
 
@@ -66,7 +88,6 @@ export default function Ascii({ src, cols = 120, stretch = 1, trim = true, class
         while (lines.length > 1 && !lines[0].trim()) lines.shift();
         while (lines.length > 1 && !lines[lines.length - 1].trim()) lines.pop();
       }
-      setCharWidth(cw);
       setText(lines.join("\n"));
     };
 
@@ -77,12 +98,15 @@ export default function Ascii({ src, cols = 120, stretch = 1, trim = true, class
   }, [src, cols, stretch, trim]);
 
   return (
-    <div className={className} style={{ containerType: "inline-size" }} aria-hidden="true">
+    <div ref={boxRef} className={className} style={{ overflow: "hidden" }} aria-hidden="true">
       <pre
+        ref={preRef}
         style={{
           fontFamily: FONT,
-          fontSize: `${100 / (cols * charWidth)}cqw`,
+          fontSize: LAYOUT_PX,
           lineHeight: 1,
+          width: "max-content",
+          transformOrigin: "0 0",
         }}
       >
         {text}

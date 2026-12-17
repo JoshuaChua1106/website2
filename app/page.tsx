@@ -1,6 +1,8 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import me from "../public/me.png";
+import Ascii from "./components/Ascii";
+
 
 
 export default function Home() {
@@ -16,6 +18,8 @@ export default function Home() {
 
       {/* Content section */}
       <section className={styles.content}>
+        {/* <Image src={warframe} alt="warframe logo" className={styles.warframe}></Image> */}
+        <Ascii src="/raw/warframe.jpg" cols={160} stretch={1.25} className={styles.lotus} />
         <Image src={me} alt="picture of me" className={styles.photo} preload></Image>
       </section>
 

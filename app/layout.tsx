@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Instrument_Serif, Roboto_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -15,6 +15,12 @@ const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
+
+const roboto = Roboto_Mono({
+  subsets: ["latin"],
+  variable: "--font-roboto-mono",
+});
+
 
 const editorial = localFont({
   src: [
@@ -48,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${editorial.variable} ${montreal.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${editorial.variable} ${montreal.variable} ${roboto.variable}`}>
       <body>{children}</body>
     </html>
   );

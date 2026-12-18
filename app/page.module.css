@@ -10,6 +10,7 @@
 .top {
   padding-top: 4cqh;
   text-align: center;
+  z-index: 1;
 }
 
 .name {

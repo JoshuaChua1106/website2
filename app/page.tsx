@@ -8,7 +8,7 @@ import Ascii from "./components/Ascii";
 export default function Home() {
   return (
     <main className={styles.hero}>
-      
+
       {/* Top Section */}
       <header className={styles.top}>
         <h1 className={styles.name}>
@@ -16,11 +16,13 @@ export default function Home() {
         </h1>
       </header>
 
+
+
       {/* Content section */}
       <section className={styles.content}>
-        {/* <Image src={warframe} alt="warframe logo" className={styles.warframe}></Image> */}
-        <Ascii src="/raw/warframe.jpg" cols={160} stretch={1.25} className={styles.lotus} />
+        <Ascii src="/raw/warframe.jpg" cols={260} stretch={1.25} className={styles.lotus} />
         <Image src={me} alt="picture of me" className={styles.photo} preload></Image>
+
       </section>
 
     </main>

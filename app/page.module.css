@@ -48,7 +48,6 @@
   translate: -50% 0;
   height: 100%;
   width: auto;
-  outline: 1px solid red;
 
 }
 
@@ -58,6 +57,23 @@
   left: 50%;
   translate: -50% 0;
   width: 70%;          
-  outline: 1px solid red;
   color: #C3C0BE;
+}
+
+
+.boltor{
+  position: absolute;
+  bottom: 80%;
+  left: 75%;
+  width: 20%; 
+
+}
+
+.soma{
+  position: absolute;
+  bottom: 4%;
+  left: -5%;
+  width: 25%; 
+  rotate: -24deg;
+
 }

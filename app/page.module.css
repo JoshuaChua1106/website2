@@ -7,11 +7,24 @@
   flex-direction: column;
 }
 
+/* Top on left and right */
+/* .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4cqh 4cqw 0;
+  text-align: center;
+  z-index: 1;
+} */
+
+/* Top centered */
 .top {
-  padding-top: 4cqh;
+  align-items: center;
+  padding: 4cqh;
   text-align: center;
   z-index: 1;
 }
+
 
 .name {
   white-space: nowrap;

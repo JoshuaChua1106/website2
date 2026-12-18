@@ -14,13 +14,19 @@ export default function Home() {
         <h1 className={styles.name}>
           Joshua Chua
         </h1>
+
+
+        {/* Name adjusted left and right */}
+        {/* <h1 className={styles.name}>
+          Chua
+        </h1> */}
       </header>
 
 
 
       {/* Content section */}
       <section className={styles.content}>
-        <Ascii src="/raw/warframe.jpg" cols={260} stretch={1.25} className={styles.lotus} />
+        <Ascii src="/raw/warframe.jpg" cols={200} stretch={1.25} className={styles.lotus} />
         <Image src={me} alt="picture of me" className={styles.photo} preload></Image>
 
       </section>
